@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Board Exporter</title>
+    <script src="./script.js" type="module"></script>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <div>
+        <h1>Board Image Generator</h1>
+        <div class="seg-control">
+            <div class="slider"></div>
+
+            <button class="option active" data-index="0">
+                <span class="ring"></span>
+                <p>Fumen</p>
+            </button>
+
+            <button class="option" data-index="1">
+                <span class="ring"></span>
+                <p>Tetrio Map</p>
+            </button>
+
+            <button class="option" data-index="2">
+                <span class="ring"></span>
+                <p>Draw</p>
+            </button>
+        </div>
+
+        <div class="page active" data-index="0">
+            <input id="fumenInput" type="text" placeholder="Fumen url or data..." oninput="renderFumen(this)"
+                onfocus="this.select()" />
+            <canvas class="boardCanvas"></canvas>
+            <!-- <input type="number" min="1" oninput="changeMinosize(this.value); renderFumen(this.parentNode.children[0])"/> -->
+            <button class="download" onclick="downloadPNG(this)">Download</button>
+
+        </div>
+
+        <div class="page" data-index="1">
+            <input id="tetrioInput" type="text" placeholder="Tetrio map..." oninput="renderTetrio(this )"
+                onfocus="this.select()" />
+            <canvas class="boardCanvas"></canvas>
+            <!-- <input type="number" min="1" oninput="changeMinosize(this.value); renderTetrio(this.parentNode.children[0])"/> -->
+
+            <button class="download" onclick="downloadPNG(this)">Download</button>
+
+        </div>
+
+        <div class="page" data-index="2">
+            <div id="palette"></div>
+            <canvas class="boardCanvasDraw"></canvas>
+            <button class="download" onclick="downloadPNG(this)">Download</button>
+
+        </div>
+
+    </div>
+</body>
+
+</html>
